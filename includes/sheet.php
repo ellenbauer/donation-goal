@@ -80,7 +80,7 @@ function donation_goal_refresh_sheet( $csv_url ) {
 	if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) >= 500 ) {
 		$error = __( 'Google Sheets could not be reached. Please try again.', 'donation-goal' );
 	} elseif ( 200 !== wp_remote_retrieve_response_code( $response ) || false === strpos( (string) wp_remote_retrieve_header( $response, 'content-type' ), 'text/csv' ) ) {
-		$error = __( 'The sheet is private or no longer exists. In Google Sheets, choose Share and set General access to "Anyone with the link".', 'donation-goal' );
+		$error = __( 'The sheet cannot be opened. In Google Sheets, go to File > Share > Publish to web, publish the tab with your dates and amounts, and paste that link here.', 'donation-goal' );
 	} elseif ( strlen( $body ) >= DONATION_GOAL_SHEET_BYTES ) {
 		$error = __( 'The sheet is too big. Please use a sheet with only your donations.', 'donation-goal' );
 	}

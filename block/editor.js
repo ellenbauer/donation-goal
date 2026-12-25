@@ -1,9 +1,8 @@
 ( function ( wp ) {
 	const { createElement: el, useState } = wp.element;
 	const { __, _n, sprintf } = wp.i18n;
-	const { BlockControls, InspectorControls, PanelColorSettings, useBlockProps } = wp.blockEditor;
-	const { Button, Disabled, Modal, Notice, PanelBody, RadioControl, TextControl, ToggleControl, ToolbarButton, ToolbarGroup } = wp.components;
-	const { DonationForm } = window.donationGoal;
+	const { InspectorControls, PanelColorSettings, useBlockProps } = wp.blockEditor;
+	const { Button, Disabled, Notice, PanelBody, RadioControl, TextControl, ToggleControl } = wp.components;
 	const SIZE = { __next40pxDefaultSize: true, __nextHasNoMarginBottom: true };
 
 	/** The Google Sheet link, with a button that reads the sheet right now. */
@@ -41,7 +40,7 @@
 					setResult( null );
 					onChange( value.trim() );
 				},
-				help: __( 'The sheet needs a "Date" and an "Amount" column. Set sharing to "Anyone with the link", and do not put names in it. The block checks for changes about once an hour.', 'donation-goal' ),
+				help: __( 'In Google Sheets, go to File > Share > Publish to web and choose only the tab with a "Date" and an "Amount" column. Keep names in another tab. The block checks for changes about once an hour.', 'donation-goal' ),
 				...SIZE,
 			} ),
 			el( Button, { variant: 'secondary', onClick: read, isBusy: isReading, disabled: ! url || isReading, __next40pxDefaultSize: true }, __( 'Read sheet now', 'donation-goal' ) ),
@@ -50,7 +49,6 @@
 	}
 
 	function Edit( { attributes, setAttributes } ) {
-		const [ isAdding, setIsAdding ] = useState( false );
 		const [ version, setVersion ] = useState( 0 );
 		const refresh = () => setVersion( ( current ) => current + 1 );
 		const isSheet = 'sheet' === attributes.source;
@@ -63,12 +61,6 @@
 		return el(
 			'div',
 			useBlockProps( { className: 'donation-goal-editor' } ),
-			! isSheet &&
-				el(
-					BlockControls,
-					null,
-					el( ToolbarGroup, null, el( ToolbarButton, { onClick: () => setIsAdding( true ) }, __( 'Add donation', 'donation-goal' ) ) )
-				),
 			el(
 				InspectorControls,
 				null,
@@ -76,23 +68,25 @@
 					PanelBody,
 					{ title: __( 'Donations', 'donation-goal' ) },
 					el( RadioControl, {
-						label: __( 'Where are your donations?', 'donation-goal' ),
+						label: __( 'Where does the total come from?', 'donation-goal' ),
 						selected: attributes.source,
 						options: [
-							{ label: __( 'I add them here', 'donation-goal' ), value: 'manual' },
-							{ label: __( 'In a Google Sheet', 'donation-goal' ), value: 'sheet' },
+							{ label: __( 'A Google Sheet', 'donation-goal' ), value: 'sheet' },
+							{ label: __( 'I type it in', 'donation-goal' ), value: 'manual' },
 						],
 						onChange: ( source ) => setAttributes( { source } ),
 					} ),
 					el( 'br' ),
 					isSheet
 						? el( SheetSettings, { url: attributes.sheetUrl, onChange: ( sheetUrl ) => setAttributes( { sheetUrl } ), onRead: refresh } )
-						: el(
-								'div',
-								{ style: { display: 'grid', gap: '16px', justifyItems: 'start' } },
-								el( Button, { variant: 'secondary', onClick: () => setIsAdding( true ), __next40pxDefaultSize: true }, __( 'Add donation', 'donation-goal' ) ),
-								el( 'p', { style: { margin: 0 } }, __( 'To see, change or delete donations, go to Tools > Donations.', 'donation-goal' ) )
-						  )
+						: text( 'raised', __( 'Raised so far', 'donation-goal' ), {
+								type: 'number',
+								min: 0,
+								step: '0.01',
+								value: attributes.raised || '',
+								onChange: ( value ) => setAttributes( { raised: Math.max( 0, Number( value ) || 0 ) } ),
+								help: __( 'Update the page to show the new total to visitors.', 'donation-goal' ),
+						  } )
 				),
 				el(
 					PanelBody,
@@ -108,10 +102,10 @@
 							help: __( 'Leave empty to only show the total.', 'donation-goal' ),
 						} ),
 						text( 'currency', __( 'Currency symbol', 'donation-goal' ) ),
-						text( 'startDate', __( 'Count from', 'donation-goal' ), { type: 'date', help: __( 'Leave empty to count all donations.', 'donation-goal' ) } ),
+						isSheet && text( 'startDate', __( 'Count from', 'donation-goal' ), { type: 'date', help: __( 'Leave empty to count all donations.', 'donation-goal' ) } ),
 						text( 'heading', __( 'Heading', 'donation-goal' ) ),
 						toggle( 'showPercentage', __( 'Show percentage', 'donation-goal' ) ),
-						toggle( 'showLatest', __( 'Show date of latest donation', 'donation-goal' ) )
+						isSheet && toggle( 'showLatest', __( 'Show date of latest donation', 'donation-goal' ) )
 					)
 				)
 			),
@@ -123,18 +117,6 @@
 					colorSettings: [ { label: __( 'Bar', 'donation-goal' ), value: attributes.barColor || undefined, onChange: ( value ) => setAttributes( { barColor: value || '' } ) } ],
 				} )
 			),
-			isAdding &&
-				el(
-					Modal,
-					{ title: __( 'Add donation', 'donation-goal' ), onRequestClose: () => setIsAdding( false ) },
-					el( DonationForm, {
-						onCancel: () => setIsAdding( false ),
-						onSaved: () => {
-							setIsAdding( false );
-							refresh();
-						},
-					} )
-				),
 			el(
 				Disabled,
 				null,

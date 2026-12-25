@@ -2,7 +2,9 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"landingPage": "/wp-admin/post.php?post=100&action=edit",
 	"login": true,
-	"features": { "networking": true },
+	"features": {
+		"networking": true
+	},
 	"steps": [
 		{
 			"step": "installPlugin",
@@ -12,11 +14,14 @@
 				"ref": "main",
 				"refType": "branch"
 			},
-			"options": { "activate": true, "targetFolderName": "donation-goal" }
+			"options": {
+				"activate": true,
+				"targetFolderName": "donation-goal"
+			}
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; $entries = array(); foreach ( array( array( '-60 days', 25000, 'Bake sale' ), array( '-30 days', 120000, 'Garage sale' ), array( '-5 days', 94550, 'School fair' ) ) as $d ) { $entries[] = array( 'id' => wp_generate_uuid4(), 'date' => gmdate( 'Y-m-d', strtotime( $d[0] ) ), 'cents' => $d[1], 'note' => $d[2] ); } update_option( 'donation_goal_entries', $entries, false ); wp_insert_post( array( 'import_id' => 100, 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Help us reach our goal', 'post_content' => '<!-- wp:donation-goal/goal {\"goal\":8000} /-->' ) ); update_user_meta( 1, 'wp_persisted_preferences', array( 'core/edit-post' => array( 'welcomeGuide' => false ), 'core' => array( 'enableChoosePatternModal' => false ), '_modified' => gmdate( 'c' ) ) );"
+			"code": "<?php require '/wordpress/wp-load.php'; wp_insert_post( array( 'import_id' => 100, 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Help us reach our goal', 'post_content' => '<!-- wp:donation-goal/goal {\"goal\":8000,\"source\":\"manual\",\"raised\":2500} /-->' ) ); update_user_meta( 1, 'wp_persisted_preferences', array( 'core/edit-post' => array( 'welcomeGuide' => false ), 'core' => array( 'enableChoosePatternModal' => false ), '_modified' => gmdate( 'c' ) ) );"
 		}
 	]
 }

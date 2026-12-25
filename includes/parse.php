@@ -58,6 +58,9 @@ function donation_goal_parse_date( $value, $day_first = true ) {
 			return null;
 		}
 		list( $year, $month, $day ) = array( $parsed['year'], $parsed['month'], $parsed['day'] );
+	} elseif ( preg_match( '/^[2-7]\d{4}$/', $value ) ) {
+		// A date without date formatting: the number of days since 30 December 1899.
+		return gmdate( 'Y-m-d', ( (int) $value - 25569 ) * 86400 );
 	} else {
 		return null;
 	}

@@ -28,11 +28,9 @@ These check how dates, amounts and sheets are read. They also run on every pull 
 | File | What it does |
 | --- | --- |
 | `block/` | The block: settings, editor and what visitors see |
-| `admin/form.js` | The "Add donation" form |
-| `admin/screen.js` | The list under Tools > Donations |
-| `includes/entries.php` | Saves donations and works out the total |
+| `includes/total.php` | Works out the total |
 | `includes/sheet.php` | Reads and saves a copy of the Google Sheet |
 | `includes/parse.php` | Turns text into dates and amounts |
-| `includes/rest.php` | Used by the editor and the list to load and save |
+| `includes/rest.php` | Lets the block settings read a sheet straight away |
 
 Please never put real donor names or real sheets in issues, tests or screenshots.

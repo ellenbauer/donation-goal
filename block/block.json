@@ -14,7 +14,8 @@
 		"currency": { "type": "string", "default": "$" },
 		"goal": { "type": "number", "default": 1000 },
 		"startDate": { "type": "string", "default": "" },
-		"source": { "type": "string", "enum": [ "manual", "sheet" ], "default": "manual" },
+		"source": { "type": "string", "enum": [ "sheet", "manual" ], "default": "sheet" },
+		"raised": { "type": "number", "default": 0 },
 		"sheetUrl": { "type": "string", "default": "" },
 		"showPercentage": { "type": "boolean", "default": true },
 		"showLatest": { "type": "boolean", "default": true },
@@ -27,7 +28,7 @@
 		"spacing": { "margin": true, "padding": true },
 		"typography": { "fontSize": true, "lineHeight": true }
 	},
-	"example": { "attributes": { "heading": "Raised so far" } },
+	"example": { "attributes": { "source": "manual", "raised": 650 } },
 	"editorScript": "file:./editor.js",
 	"style": "file:./style.css",
 	"render": "file:./render.php"

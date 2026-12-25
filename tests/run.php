@@ -51,6 +51,7 @@ $check( 'day first', donation_goal_parse_date( '03/04/2026', true ), '2026-04-03
 $check( 'month first', donation_goal_parse_date( '03/04/2026', false ), '2026-03-04' );
 $check( 'written date', donation_goal_parse_date( '24 Dec 2026' ), '2026-12-24' );
 $check( 'US written date', donation_goal_parse_date( 'December 24, 2026' ), '2026-12-24' );
+$check( 'unformatted sheet date', donation_goal_parse_date( '46380' ), '2026-12-24' );
 $check( 'impossible date', donation_goal_parse_date( '2026-02-30' ), null );
 $check( 'not a date', donation_goal_parse_date( 'Total' ), null );
 $check( 'relative date', donation_goal_parse_date( 'tomorrow' ), null );
