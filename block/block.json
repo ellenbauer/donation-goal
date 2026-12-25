@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "donation-goal/goal",
+	"version": "0.1.0",
+	"title": "Donation Goal",
+	"category": "widgets",
+	"icon": "heart",
+	"description": "Show how much you have raised towards your goal.",
+	"keywords": [ "donation", "fundraising", "progress", "charity" ],
+	"textdomain": "donation-goal",
+	"attributes": {
+		"heading": { "type": "string", "default": "Raised so far" },
+		"currency": { "type": "string", "default": "$" },
+		"goal": { "type": "number", "default": 1000 },
+		"startDate": { "type": "string", "default": "" },
+		"source": { "type": "string", "enum": [ "manual", "sheet" ], "default": "manual" },
+		"sheetUrl": { "type": "string", "default": "" },
+		"showPercentage": { "type": "boolean", "default": true },
+		"showLatest": { "type": "boolean", "default": true },
+		"barColor": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true }
+	},
+	"example": { "attributes": { "heading": "Raised so far" } },
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
